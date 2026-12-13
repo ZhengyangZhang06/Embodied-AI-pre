@@ -38,25 +38,30 @@ Now, I'll hand it over to P2 to dive into the Planning Agent."
 ### Slide 4 — Planning Agent: Semantic Reasoning & Task Allocation
 "Thank you, P1. I will now introduce the **Planning Agent**, shown in Figure 2(a) on the left.
 
-The Planning Agent acts as the semantic reasoning core of the system. It takes three structured inputs:  
-1. The **natural language instruction** describing the long-horizon goal—for example, *preparing food by pouring water into an instant noodle cup, placing food on a plate, and transferring the plate to Position 1*.  
-2. A **coarse-grained textual workspace observation**, listing each workspace type and the items currently inside it.  
-3. **Robot profiles**, specifying each robot's name, position, and physical capabilities—such as whether it is a single-arm, dual-arm, or mobile robot.
+The Planning Agent acts as the system's semantic reasoning core. It takes three structured inputs.
 
-Based on these inputs, the Planning Agent does not simply output a flat, sequential list of actions. Instead, it performs **dependency-aware task decomposition**, producing a **Directed Acyclic Graph—or DAG—of logical sub-tasks**. Crucially, each sub-task is annotated with a `parallel` flag, which explicitly identifies which operations can run concurrently across different robots and which ones must wait for prior dependencies.
+1. First, the **natural language instruction** describes the long-horizon goal. In the *Food Preparation* example, the instruction is to use the blue cup to pour water into the instant noodle cup, place the food on the plate, then transfer the plate to Position 1.
+2. Second, a **coarse-grained textual workspace observation** lists each workspace type and the items currently inside it.
+3. Third, **robot profiles** specify each robot's name, position and physical capabilities, such as whether it is a single-arm, dual-arm or mobile robot.
 
-Finally, the Planning Agent also exposes a **dynamic re-planning interface**: if the Verification Agent later reports a feasibility error—like an object moving out of a robot's reach—the Planning Agent takes that fine-grained feedback and regenerates the task allocation on the fly."
+Based on these inputs, the Planning Agent performs **dependency-aware task decomposition**. It breaks the overall goal down into a **directed acyclic graph**, or **DAG**, of logical sub-tasks, showing which operations must run in sequence. The `parallel` flag identifies steps where different robots can run independent operations concurrently.
+
+Task allocation depends on each robot's capabilities. For example, if the plate needs to move between tables, the planner assigns that sub-task to the mobile robot.
+
+Finally, the Planning Agent supports **dynamic replanning**. If the Verification Agent reports a feasibility error, such as an object moving out of reach, the Planning Agent can reassign the sub-task to another robot."
 
 ### Slide 5 — Planning Example: Cross-Workspace Parallel Scheduling
 "To make this concrete, let's walk through the *Food Preparation* scheduling example across three disjoint workspaces.
 
-- In **Workspace 1**, the SingleArmBot picks up the plate and places food onto it.  
-- At the exact same time, highlighted in the dashed green box, the DualArmBot in **Workspace 3** executes in **parallel**: it grasps the blue cup and pours water into the instant noodle cup.  
-- Meanwhile, in **Workspace 2**, the MobileBot stays at a **dependency barrier**—waiting until the SingleArmBot finishes placing the plate in the transfer zone. Once that sub-task completes, the orange `trigger` edge fires, and the MobileBot picks up the plate and transports it to Position 1.
+- In **Workspace 3**, DualArmBot grasps the blue cup and then pours water into the instant noodle cup.
+- At the same time, in **Workspace 1**, SingleArmBot places the first food item on the plate, followed by the second.
+- Meanwhile, in **Workspace 2**, MobileBot waits until both food items are on the plate.
 
-This example highlights two key design advantages. First, DAG scheduling maximizes **parallelism** while strictly enforcing **causal synchronization** across workspaces. Second, it maintains a **clean abstraction boundary**: the Planning Agent stays completely geometry-agnostic—it never touches 6-DoF coordinates or joint angles, delegating all physical grounding to each robot's Manipulation Agent.
+As the dashed green box shows, Sub-tasks 3A and 1A run in parallel while MobileBot waits. The orange arrow marks the handoff. Once SingleArmBot finishes loading the plate, MobileBot can pick it up and transport it to Position 1.
 
-Next, P3 will explain how the Manipulation Agent turns these abstract sub-tasks into physical robot motions."
+This example highlights two key design advantages. First, DAG scheduling allows **parallelism** across workspaces while enforcing **causal synchronization**. In other words, the two arms can start work at the same time, but delivery depends on the plate being ready.
+
+Second, the framework separates **task planning** from **physical grounding**. The Planning Agent assigns sub-tasks and sets their order without computing 6-DoF grasp poses. Each robot's Manipulation Agent handles physical grounding. In this case, that means deciding exactly how to grasp the plate."
 
 ---
 
