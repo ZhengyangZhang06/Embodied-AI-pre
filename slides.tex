@@ -401,13 +401,13 @@
   \begin{column}{0.56\textwidth}
     \begin{figbox}[ManipGreen!50]
       \centering
-      \includegraphics[width=\textwidth, height=0.35\textheight, keepaspectratio]{kpts_cropped.png}\\
-      {\tiny\color{SlateGray} Fig. 7: Grid-based visual prompting for semantic 3D keypoint selection.}
+      \includegraphics[width=\textwidth, height=0.41\textheight, keepaspectratio]{localization_pipeline.png}\\
+      {\tiny\color{SlateGray} Coarse-to-fine 3D localization pipeline (adapted from Fig. 7: banana example).}
     \end{figbox}
-    \vspace{0.08cm}
+    \vspace{0.03cm}
     \begin{figbox}[PlanBlue!50]
       \centering
-      \includegraphics[width=\textwidth, height=0.25\textheight, keepaspectratio]{rotation_cropped.png}\\
+      \includegraphics[width=\textwidth, height=0.19\textheight, keepaspectratio]{rotation_cropped.png}\\
       {\tiny\color{SlateGray} Fig. 8: End-effector local axes projected onto RGB for VLM rotation estimation.}
     \end{figbox}
   \end{column}
@@ -665,10 +665,11 @@
       Object Stowing & 90\% & 100\% & 100\% & 80\% \\
       Basket Shelving* & 90\% & 100\% & 89\% & 40\% \\
       \bottomrule
-    \end{tabular}}
-    {\tiny\color{SlateGray} *Multi-Robot collaborative scenario.}
+    \end{tabular}}\par\vspace{2pt}
+    {\fontsize{5.2}{6.4}\selectfont\color{SlateGray}\noindent
+      \textbf{ID:} Failure identification; \textbf{Re-Plan:} Valid recovery plan; \textbf{Phy-Rec:} Physical step recovery; \textbf{Final SR:} End-to-end task success. *Multi-robot collaborative task (incl.\ Global-level disturbance).\par}
 
-    \vspace{0.20cm}
+    \vspace{0.16cm}
     \begin{card}[VerifOrange]{Key Empirical Takeaways}
       \scriptsize
       \begin{itemize}
