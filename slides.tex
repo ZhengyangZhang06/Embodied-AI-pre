@@ -442,28 +442,28 @@
   \begin{column}{0.66\textwidth}
     \scriptsize
     \renewcommand{\arraystretch}{1.22}
-    \begin{tabular}{@{}l c l@{}}
+    \begin{tabular}{l c l}
       \toprule
       \rowcolor{NavyDark} \color{white}\bfseries Primitive & \color{white}\bfseries Mode & \color{white}\bfseries Function \\
       \midrule
-      \rowcolor{ManipBg} \multicolumn{3}{@{}l}{\textbf{Basic Manipulation}} \\
+      \rowcolor{ManipBg} \multicolumn{3}{l}{\textbf{Basic Manipulation}} \\
       \texttt{Grasp} & S / D & Execute a grasp and lift up the object \\
       \texttt{Place} & S / D & Move to target, put down and release gripper \\
       \texttt{Lift Up / Put Down} & S / D & Vertical motion ($+z$ / $-z$) \\
       \texttt{Reset Home} & S / D & Retreat to a predefined safe configuration \\
       \midrule
-      \rowcolor{PlanBg} \multicolumn{3}{@{}l}{\textbf{Spatial Adjustment}} \\
+      \rowcolor{PlanBg} \multicolumn{3}{l}{\textbf{Spatial Adjustment}} \\
       \texttt{Move XY} & S / D & Planar translation while maintaining height \\
       \texttt{Move Pose} & S & Move to $(x, y, z)$ keeping current orientation \\
       \texttt{Rotate} & S & Re-orient object around VLM-predicted axis \\
       \texttt{Align} & S & Minimize distance between semantic keypoints \\
       \midrule
-      \rowcolor{VerifBg} \multicolumn{3}{@{}l}{\textbf{Constraint Interaction}} \\
+      \rowcolor{VerifBg} \multicolumn{3}{l}{\textbf{Constraint Interaction}} \\
       \texttt{Open / Close} & S & Follow prismatic articulation trajectory \\
       \bottomrule
-    \end{tabular}
-    \vspace{0.1cm}
-    {\tiny\color{SlateGray} Table I: Action primitives supporting Single-arm (S) and Dual-arm (D) execution.}
+    \end{tabular}\par
+    \vspace{0.12cm}
+    {\tiny\color{SlateGray}\noindent Table I: Action primitives supporting Single-arm (S) and Dual-arm (D) execution.\par}
   \end{column}
 
   \begin{column}{0.32\textwidth}
